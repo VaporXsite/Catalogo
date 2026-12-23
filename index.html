@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Catálogo VaporX</title>
+<style id="css">:root{color-scheme:dark;--bg:#0b0b0c;--card:#151517;--card2:#1c1c1f;--ink:#f4f4f5;--mut:#9b9ba1;--line:#2a2a2e;--chip:#232327;--grn:#3ddc84;--red:#ff5d5d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+#gear{position:absolute;top:10px;left:0;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,22,.7);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+#gear svg{width:20px;height:20px}#gear.on{color:var(--grn);border-color:var(--grn)}
+button{font:inherit;color:inherit}
+header{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 20px;text-align:center;margin:0 0 14px}
+header img{width:min(300px,70vw);height:auto;display:block}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header p{margin:0;color:#a8a8ae;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:row;align-items:stretch;min-width:0;position:relative}
+.pic{order:2;flex:0 0 44%;display:flex;align-items:center;justify-content:center;padding:10px 10px 10px 0;background:radial-gradient(90% 80% at 60% 55%,var(--card2),var(--card) 75%)}
+.pic img{width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.nopic{width:100%;aspect-ratio:1;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);font-size:12px}
+.info{order:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;justify-content:center;padding:18px 6px 18px 18px}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+h2{font:700 20px/1.15 "Space Grotesk","Inter",system-ui,sans-serif;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.price{font:800 30px/1 "Space Grotesk","Inter",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--grn)}
+.price small{font-size:16px;font-weight:700;color:var(--grn);opacity:.8;margin-right:5px;letter-spacing:0}
+.fl{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.fl li{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:500}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 0 0;white-space:pre-line}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:30px 16px;text-align:center;color:var(--mut)}
+/* edição */
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);padding:8px 0 10px;margin-bottom:6px;display:none;border-bottom:1px solid var(--line)}
+.ed #bar{display:block}
+#bar b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grn);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.b{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.b.pri{background:var(--grn);color:#04210f;border-color:var(--grn)}.b.del{color:var(--red);border-color:var(--red);background:transparent}
+.tools{display:none;position:absolute;top:8px;right:8px;gap:6px;z-index:2}
+.ed .tools{display:flex}
+.tools .b{padding:6px 11px;background:rgba(21,21,23,.92)}
+.ed .card .pic{padding-top:46px}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet form{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+#sheet h3{margin:0;font:700 20px "Space Grotesk","Inter",system-ui,sans-serif}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);font-weight:600}
+input[type=text],input[type=password],textarea{font:16px/1.3 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
+textarea{resize:vertical;min-height:110px}
+.err{color:var(--red);font-size:14px;min-height:0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.photo{display:flex;align-items:center;gap:12px}.photo img{width:72px;height:72px;object-fit:contain;background:var(--card2);border-radius:12px}
+.hint{font-size:13px;color:var(--mut);margin:0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;z-index:30;max-width:90vw;text-align:center}
+#toast[hidden]{display:none}
+:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"></head><body>
+<div class="wrap" id="root"><button id="gear" type="button" aria-label="Modo edição"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><header><img id="logo" alt="VaporX" width="300" height="226"><h1>Catálogo VaporX</h1><p id="sub"></p></header><div id="bar"></div><main id="app" class="grid"></main><footer id="foot"></footer></div><div id="sheet" hidden></div><div id="toast" hidden></div>
+<script id="seed" type="application/json">{"rev": 1, "pw": "", "sub": "Valores por unidade · role para baixo 👇🏻", "foot": "Sabores sujeitos à disponibilidade em estoque.", "items": [{"id": "p1", "name": "Ignite V Nano", "puffs": "1.000 puffs 💨", "price": "60,00", "flavors": ["Melancia ice 🍉❄️", "Uva ice 🍇❄️"], "img": "img/1.webp"}, {"id": "p2", "name": "Ignite V55 Thin", "puffs": "5.500 puffs 💨", "price": "115,00", "flavors": ["Melancia ice 🍉❄️", "Menta 🌿", "Morango ice 🍓❄️", "Uva ice 🍇❄️", "Morango e melancia 🍓🍉"], "img": "img/2.webp"}, {"id": "p3", "name": "Ignite V80 Slim", "puffs": "8.000 puffs 💨", "price": "130,00", "flavors": ["Uva ice 🍇❄️", "Menta 🌿", "Morango ice 🍓❄️"], "img": "img/3.webp"}, {"id": "p4", "name": "Ignite V Frozen", "puffs": "20.000 puffs 💨", "price": "140,00", "flavors": ["Uva ice 🍇❄️"], "img": "img/4.webp"}, {"id": "p5", "name": "Ignite V400 Ice Slim", "puffs": "40.000 puffs 💨", "price": "190,00", "flavors": ["Menta 🌿", "Sakura uva 🌸🍇"], "img": "img/5.webp"}, {"id": "p6", "name": "Ignite V400 Mix Slim", "puffs": "40.000 puffs 💨", "price": "190,00", "flavors": ["Melancia ice 🍉❄️ / Uva ice 🍇❄️"], "img": "img/6.webp"}]}</script>
+<script id="js">(()=>{
+const $=s=>document.querySelector(s),KEY="catalogo.vx.v1";
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEED=JSON.parse($("#seed").textContent);
+let D=null;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!Array.isArray(D.items)||(SEED.rev||0)>(D.rev||0))D=JSON.parse(JSON.stringify(SEED));
+let edit=false;
+const uid=()=>"p"+Math.random().toString(36).slice(2,9);
+const persist=()=>{D.rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){toast("Sem espaço para salvar. Use fotos menores.");return false}};
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+const sha=async p=>{const s="vx:"+p;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"w"+h}};
+const money=v=>{const n=parseFloat(String(v).replace(/\./g,"").replace(",","."));return isFinite(n)&&n>=0?n.toFixed(2).replace(".",","):null};
+
+function render(){
+ document.body.classList.toggle("ed",edit);$("#gear").classList.toggle("on",edit);
+ $("#logo").src=D.logo||"img/logo.webp";$("#sub").textContent=D.sub||"";$("#foot").textContent=D.foot||"";
+ $("#app").innerHTML=D.items.length?D.items.map((p,i)=>`<article class="card" data-id="${p.id}"><div class="tools"><button class="b" data-a="up" data-id="${p.id}" aria-label="Subir"${i?"":" disabled"}>▲</button><button class="b" data-a="down" data-id="${p.id}" aria-label="Descer"${i<D.items.length-1?"":" disabled"}>▼</button><button class="b" data-a="edit" data-id="${p.id}">Editar</button></div>
+ <div class="pic">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" ${i<2?'fetchpriority="high"':'loading="lazy"'}>`:'<div class="nopic">sem foto</div>'}</div>
+ <div class="info">${p.puffs?`<span class="tag">${esc(p.puffs)}</span>`:""}<h2>${esc(p.name)}</h2><div class="price"><small>R$</small>${esc(p.price)}</div>${p.flavors.length?`<ul class="fl" aria-label="Sabores">${p.flavors.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}</div></article>`).join(""):`<div class="empty">Nenhum produto ainda.${edit?" Toque em + Produto.":""}</div>`;
+ $("#bar").innerHTML=edit?`<b>Modo edição</b><div class="chips"><button class="b pri" data-a="new">+ Produto</button><button class="b" data-a="texts">Textos</button><button class="b" data-a="export">Exportar</button><button class="b" data-a="pw">Senha</button><button class="b" data-a="reset">Restaurar</button><button class="b" data-a="exit">Sair</button></div>`:"";
+}
+
+/* ---------- folha de formulário ---------- */
+function sheet(title,html,onSubmit,okLabel){
+ const s=$("#sheet");s.hidden=false;
+ s.innerHTML=`<form novalidate><h3>${esc(title)}</h3>${html}<div class="err" role="alert"></div><div class="row"><button type="button" class="b" data-a="close">Cancelar</button>${okLabel===null?"":`<button class="b pri" type="submit">${esc(okLabel||"Salvar")}</button>`}</div></form>`;
+ const f=s.querySelector("form");f.addEventListener("submit",async e=>{e.preventDefault();const r=await onSubmit(f);if(r)f.querySelector(".err").textContent=r});
+ setTimeout(()=>f.querySelector("input,textarea")?.focus(),50);return f}
+const closeSheet=()=>{$("#sheet").hidden=true;$("#sheet").innerHTML=""};
+
+/* ---------- senha ---------- */
+function gear(){
+ if(edit){edit=false;render();return}
+ if(!D.pw)return sheet("Criar senha do modo edição",`<p class="hint">Você vai usar esta senha para entrar no modo edição neste catálogo.</p><label>Nova senha<input type="password" name="a" autocomplete="new-password"></label><label>Repita a senha<input type="password" name="b" autocomplete="new-password"></label>`,async f=>{
+  if(f.a.value.length<4)return"Use pelo menos 4 caracteres.";if(f.a.value!==f.b.value)return"As senhas não são iguais.";
+  D.pw=await sha(f.a.value);if(!persist())return;closeSheet();edit=true;render();toast("Senha criada. Lembre de exportar para publicar.")},"Criar e entrar");
+ sheet("Modo edição",`<label>Senha<input type="password" name="a" autocomplete="current-password"></label>`,async f=>{
+  if(await sha(f.a.value)!==D.pw)return"Senha incorreta.";closeSheet();edit=true;render()},"Entrar")}
+function changePw(){sheet("Trocar senha",`<label>Senha atual<input type="password" name="o" autocomplete="current-password"></label><label>Nova senha<input type="password" name="a" autocomplete="new-password"></label><label>Repita a nova senha<input type="password" name="b" autocomplete="new-password"></label>`,async f=>{
+  if(await sha(f.o.value)!==D.pw)return"Senha atual incorreta.";if(f.a.value.length<4)return"Use pelo menos 4 caracteres.";if(f.a.value!==f.b.value)return"As senhas não são iguais.";
+  D.pw=await sha(f.a.value);if(persist()){closeSheet();toast("Senha trocada. Exporte para publicar.")}})}
+
+/* ---------- fotos ---------- */
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let d=c.toDataURL("image/webp",.86);if(!d.startsWith("data:image/webp"))d=c.toDataURL("image/png");res(d)};im.onerror=()=>rej();im.src=u})}
+
+/* ---------- produto ---------- */
+function productForm(id){
+ const p=id?D.items.find(x=>x.id===id):{id:uid(),name:"",puffs:"",price:"",flavors:[],img:""};let img=p.img,delArmed=false;
+ const f=sheet(id?"Editar produto":"Novo produto",`<label>Nome<input type="text" name="name" value="${esc(p.name)}" maxlength="60" autocomplete="off"></label>
+ <label>Puffs ou descrição curta (opcional)<input type="text" name="puffs" value="${esc(p.puffs)}" maxlength="40" placeholder="5.500 puffs 💨" autocomplete="off"></label>
+ <label>Preço (R$)<input type="text" name="price" inputmode="decimal" value="${esc(p.price)}" placeholder="60,00" autocomplete="off"></label>
+ <label>Sabores (um por linha, pode usar emoji)<textarea name="fl">${esc(p.flavors.join("\n"))}</textarea></label>
+ <div class="photo"><img id="pv" alt="" ${img?`src="${esc(img)}"`:"hidden"}><div class="row"><label class="b" style="text-align:center">Escolher foto<input type="file" name="ph" accept="image/*" hidden></label>${img?'<button type="button" class="b" data-a="nophoto">Tirar foto</button>':""}</div></div>
+ ${id?'<button type="button" class="b del" data-a="delask">Excluir produto</button>':""}`,f=>{
+  const name=f.name.value.trim();if(!name)return"Informe o nome.";const pr=money(f.price.value);if(pr===null)return"Informe o preço, por exemplo 60,00.";
+  Object.assign(p,{name,puffs:f.puffs.value.trim(),price:pr,flavors:f.fl.value.split("\n").map(x=>x.trim()).filter(Boolean),img});
+  if(!id)D.items.push(p);if(!persist())return;closeSheet();render();toast("Salvo.")});
+ f.querySelector("[name=ph]").addEventListener("change",async e=>{const fl=e.target.files[0];if(!fl)return;try{img=await shrink(fl);const v=f.querySelector("#pv");v.src=img;v.hidden=false}catch(x){f.querySelector(".err").textContent="Não consegui ler essa imagem."}});
+ f.addEventListener("click",e=>{const a=e.target.closest("[data-a]")?.dataset.a;
+  if(a==="nophoto"){img="";f.querySelector("#pv").hidden=true;e.target.remove()}
+  if(a==="delask"){const b=e.target;if(!delArmed){delArmed=true;b.textContent="Toque de novo para confirmar a exclusão";b.classList.add("pri")}else{D.items=D.items.filter(x=>x.id!==id);persist();closeSheet();render();toast("Produto excluído.")}}})}
+
+function textsForm(){sheet("Textos do catálogo",`<label>Frase abaixo da logo<input type="text" name="s" value="${esc(D.sub)}" maxlength="80"></label><label>Texto no rodapé<textarea name="f" style="min-height:70px">${esc(D.foot)}</textarea></label>`,f=>{D.sub=f.s.value.trim();D.foot=f.f.value.trim();if(persist()){closeSheet();render();toast("Salvo.")}})}
+
+/* ---------- exportar ---------- */
+function buildHtml(){
+ const css=$("#css").textContent,js=$("#js").textContent,body=SEED_BODY();
+ const data=JSON.stringify(D).replace(/</g,"\\u003c");
+ return`<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Catálogo VaporX</title>\n<style id="css">${css}</style>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap"></head><body>\n${body}\n<script id="seed" type="application/json">${data}<\/script>\n<script id="js">${js}<\/script></body></html>`}
+function SEED_BODY(){const w=$("#root").cloneNode(true);w.querySelector("#app").innerHTML="";w.querySelector("#bar").innerHTML="";w.querySelector("#sub").textContent="";w.querySelector("#foot").textContent="";w.querySelector("#logo").removeAttribute("src");w.querySelector("#gear").classList.remove("on");return w.outerHTML+'<div id="sheet" hidden></div><div id="toast" hidden></div>'}
+async function exportFile(){
+ D.rev=Date.now();persist();const html=buildHtml(),name="index.html";
+ try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:name,data:html});return done()}}catch(e){if(e&&e.code==="declined")return}
+ const file=new File([html],name,{type:"text/html"});
+ try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return done()}}catch(e){if(e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);done()}
+const done=()=>sheet("Arquivo gerado",`<p class="hint">Suba o arquivo <b>index.html</b> no GitHub, no lugar do antigo, para o catálogo publicado ficar igual ao que você editou. Fotos novas já vão dentro dele.</p>`,()=>closeSheet(),"Entendi");
+
+/* ---------- eventos ---------- */
+$("#gear").addEventListener("click",gear);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==="close")closeSheet();
+ else if(a==="new")productForm();
+ else if(a==="edit")productForm(id);
+ else if(a==="up"||a==="down"){const i=D.items.findIndex(x=>x.id===id),j=a==="up"?i-1:i+1;if(j>=0&&j<D.items.length){[D.items[i],D.items[j]]=[D.items[j],D.items[i]];persist();render()}}
+ else if(a==="texts")textsForm();
+ else if(a==="export")exportFile();
+ else if(a==="pw")changePw();
+ else if(a==="exit"){edit=false;render()}
+ else if(a==="reset")sheet("Restaurar versão publicada",`<p class="hint">Descarta o que você editou neste aparelho e volta ao catálogo que está publicado.</p>`,()=>{try{localStorage.removeItem(KEY)}catch(x){}D=JSON.parse(JSON.stringify(SEED));closeSheet();render();toast("Restaurado.")},"Restaurar")});
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+render();
+})();
+</script>
+</body></html>
